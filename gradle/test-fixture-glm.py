@@ -90,7 +90,7 @@ def controls(bindings, root):
         rejects(lambda: invoke(policy=reversed_order))
         assertions += 1
         full = copy.deepcopy(inventory)
-        full.append({'coordinate': 'synthetic:full226:0', 'origin': 'synthetic-not-an-archive', 'sha256': '0' * 64,
+        full.append({'coordinate': 'synthetic:full225:0', 'origin': 'synthetic-not-an-archive', 'sha256': '0' * 64,
                      'indexes': [{'resource': GLM.INDEX, 'sha256': '0' * 64,
                                   'entries': [identifier for identifier in root_index['entries'] if identifier not in result['ordered_ids']]}],
                      'resources': {}, 'classes': {}})
