@@ -184,6 +184,11 @@ public final class GeologicalWorldGameTests {
             for (GeologicalDefinition habitat : habitats) {
                 for (Block block : ForgeRegistries.BLOCKS.getValues()) if (block.defaultBlockState().is(habitat.rocks()))
                     helper.assertTrue(seen.add(block), "raw habitat overlap at " + ForgeRegistries.BLOCKS.getKey(block));
+                var members = habitat.director().stream().map(e -> e.roster().entity().toString()).toList();
+                var former = inputs.getAsJsonObject("habitats").getAsJsonObject(habitat.id().getPath());
+                former.getAsJsonArray("former_ordinary").forEach(id -> helper.assertTrue(
+                        java.util.Collections.frequency(members, id.getAsString()) == 1,
+                        "former ordinary species must survive exactly once in its habitat: " + id));
                 for (GeologicalDefinition.Entry e : habitat.director()) {
                     EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(e.roster().entity());
                     helper.assertTrue(ForgeRegistries.ENTITY_TYPES.containsKey(e.roster().entity()) && type != null
@@ -224,7 +229,6 @@ public final class GeologicalWorldGameTests {
             player.stopRiding();
             player.teleportTo(level, center.getX() + .5, center.getY(), center.getZ() + .5, 0, 0);
             paint(habitat);
-            if (index == 0 && attempts == 0) ordinaryScopeContract();
             DirectorRuntime.INSTANCE.reset();
             family = UUID.randomUUID(); offspring.clear();
             EcologyRegistry.Blend deliberatelyUnrelatedTiming = EcologyRegistry.INSTANCE.blend(level.getSeed(), center.getCenter());
@@ -251,24 +255,17 @@ public final class GeologicalWorldGameTests {
 
         private void ordinaryScopeContract() {
             helper.assertTrue(GeologicalRegistry.INSTANCE.sample(level, candidate).mapped(), "scope probes need mapped raw geology");
-            for (EntityType<?> type : List.of(EntityType.BAT, EntityType.COW, EntityType.SQUID)) {
-                Mob probe = (Mob) type.create(level);
-                probe.moveTo(candidate.getX() + .5, candidate.getY(), candidate.getZ() + .5, 0, 0);
-                var check = new net.minecraftforge.event.entity.living.MobSpawnEvent.PositionCheck(probe, level, MobSpawnType.NATURAL, null);
-                com.bettercontent.bettercompatfixes.api.NaturalSpawnContext.during(() -> { GeologicalSpawns.position(check); return null; });
-                helper.assertTrue(check.getResult() == net.minecraftforge.eventbus.api.Event.Result.DEFAULT, "geology must not touch non-MONSTER category " + type);
-                probe.discard();
+            for (EntityType<?> type : List.of(EntityType.BAT, EntityType.COW, EntityType.SQUID, EntityType.MAGMA_CUBE)) {
+                var entry = new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(type, 17, 2, 3);
+                for (boolean nativeScope : List.of(false, true)) {
+                    var event = new net.minecraftforge.event.level.LevelEvent.PotentialSpawns(level, type.getCategory(),
+                            candidate, net.minecraft.util.random.WeightedRandomList.create(List.of(entry)));
+                    if (nativeScope) com.bettercontent.bettercompatfixes.api.NaturalSpawnContext.during(() -> MinecraftForge.EVENT_BUS.post(event));
+                    else MinecraftForge.EVENT_BUS.post(event);
+                    helper.assertTrue(!event.isCanceled() && event.getSpawnerDataList().equals(List.of(entry)),
+                            "mapped rock must preserve the supplied candidate, weight and group sizes for " + type);
+                }
             }
-            Mob magma = EntityType.MAGMA_CUBE.create(level);
-            magma.moveTo(candidate.getX() + .5, candidate.getY(), candidate.getZ() + .5, 0, 0);
-            var external = new net.minecraftforge.event.entity.living.MobSpawnEvent.PositionCheck(magma, level, MobSpawnType.NATURAL, null);
-            GeologicalSpawns.position(external);
-            helper.assertTrue(external.getResult() == net.minecraftforge.eventbus.api.Event.Result.DEFAULT, "external NATURAL spawners, including In Control lava Magma Cubes, are not geological attempts");
-            var nativeAttempt = new net.minecraftforge.event.entity.living.MobSpawnEvent.PositionCheck(magma, level, MobSpawnType.NATURAL, null);
-            com.bettercontent.bettercompatfixes.api.NaturalSpawnContext.during(() -> { GeologicalSpawns.position(nativeAttempt); return null; });
-            helper.assertTrue(nativeAttempt.getResult() == net.minecraftforge.eventbus.api.Event.Result.DENY, "same unlisted monster must be rejected inside the native geological attempt");
-            magma.discard();
-            observations.put("ordinary_handler_negative_controls", "non-MONSTER and external NATURAL preserved; not an actual In Control spawning verdict");
         }
 
         private void actorTick(long now) {
@@ -360,6 +357,7 @@ public final class GeologicalWorldGameTests {
 
         private void beginNatural() {
             discardFixtureMobs(); naturalSeen.clear(); paint(habitats.get(naturalIndex));
+            ordinaryScopeContract();
             level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(true, level.getServer());
             level.getChunkSource().setSpawnSettings(true, true);
             deadline = level.getGameTime() + 6_000;
@@ -376,17 +374,15 @@ public final class GeologicalWorldGameTests {
                 observations.put("independent_potential_cancellation", potentialVetoes);
             }
             GeologicalDefinition habitat = habitats.get(naturalIndex);
-            Set<ResourceLocation> required = new HashSet<>();
-            habitat.ordinary().stream().filter(e -> e.eligible(level, candidate, GeologicalRegistry.depth(level, candidate)))
-                    .forEach(e -> required.add(e.roster().entity()));
-            if (naturalSeen.containsAll(required)) {
+            helper.assertTrue(habitat.ordinary().isEmpty(), "shipping geology must be Director-only");
+            if (!naturalSeen.isEmpty()) {
                 observations.put("natural:" + habitat.id(), naturalSeen.stream().map(Object::toString).sorted().toList());
                 write(); naturalIndex++;
                 if (naturalIndex < habitats.size()) beginNatural();
                 else { level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, level.getServer()); phase = 6; }
                 return;
             }
-            helper.assertTrue(now < deadline, "real natural spawning failed to expose every ordinary member for " + habitat.id() + ": observed=" + naturalSeen + " required=" + required);
+            helper.assertTrue(now < deadline, "no independent natural monster inserted in mapped habitat " + habitat.id());
             // Clear completed native samples, not caps. New arrivals still traverse the real
             // server spawning loop and its per-player/global SpawnState checks.
             if (now % 100 == 0) for (Mob mob : level.getEntitiesOfClass(Mob.class, bounds()))
@@ -425,10 +421,10 @@ public final class GeologicalWorldGameTests {
             if (!(event.getEntity() instanceof Mob mob)) return;
             if (phase != 5 || mob.getType().getCategory() != MobCategory.MONSTER
                     || mob.getSpawnType() != MobSpawnType.NATURAL
-                    || !mob.getPersistentData().contains("DepthDirectorGeologicalAmbient")
+                    || !bounds().contains(mob.position())
                     || !GeologicalRegistry.INSTANCE.sample(level, mob.blockPosition()).mapped()) return;
+            helper.assertTrue(!mob.getPersistentData().contains("DepthDirectorGeologicalAmbient"), "BCE must not admit or mark ordinary mobs");
             helper.assertTrue(!vetoNaturalCandidates, "cancelled revalidation list must prevent reaching natural insertion");
-            helper.assertTrue(GeologicalRegistry.INSTANCE.ordinaryMember(level, mob.blockPosition(), mob.getType()), "native spawn escaped exact local membership");
             NaturalSpawner.SpawnState state = level.getChunkSource().getLastSpawnState();
             helper.assertTrue(state != null, "natural actor must originate in the real server spawn loop");
             int cap = MobCategory.MONSTER.getMaxInstancesPerChunk() * state.getSpawnableChunkCount() / (17 * 17);
@@ -436,10 +432,9 @@ public final class GeologicalWorldGameTests {
             naturalPending.add(mob);
         }
         @SubscribeEvent public void finalized(net.minecraftforge.event.entity.living.MobSpawnEvent.FinalizeSpawn event) {
-            if (phase == 5 && event.getSpawnType() == MobSpawnType.NATURAL
-                    && event.getEntity().getPersistentData().contains("DepthDirectorGeologicalAmbient"))
-                helper.assertTrue(!com.bettercontent.bettercompatfixes.api.NaturalSpawnContext.active(),
-                        "native initialization/offspring must not inherit habitat-substitution authority");
+            if (phase == 5 && event.getSpawnType() == MobSpawnType.NATURAL)
+                helper.assertTrue(!event.getEntity().getPersistentData().contains("DepthDirectorGeologicalAmbient"),
+                        "BCE must leave natural initialization alone");
         }
         @SubscribeEvent public void hurt(LivingHurtEvent event) {
             if (current != null && event.getSource().getEntity() == current) nativeAttacks++;

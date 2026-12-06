@@ -23,9 +23,11 @@
       "template": "director_cave",
       "timeout_ticks": 240000,
       "original_sha256": "6bc56d7fa8781e6f1954558e8d5cb4a8f1463348705a7a814a3965dad2b18cc7",
-      "adapted_sha256": "355ef5ecce42d7a10adeb4ffab991f37b3bb56863d2aa8adc0063232366db279",
+      "adapted_sha256": "33657a4a7c938769e3bbf47d027661c266903796cd0dbf5abe96ec5054236cdd",
       "profile_namespace": "better_cave_encounters_geology_tests",
-      "engine_template_filter": "better_cave_encounters_world_tests"
+      "engine_template_filter": "better_cave_encounters_world_tests",
+      "pre_wave_only_sha256": "355ef5ecce42d7a10adeb4ffab991f37b3bb56863d2aa8adc0063232366db279",
+      "wave_only_contract": "Native candidates pass through all ten mapped habitats; former ordinary species remain Director members. Retain real spawn loop, independent veto, insertion, provenance, and cap checks."
     }
   ],
   "required_case_counts": {

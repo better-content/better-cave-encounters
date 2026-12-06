@@ -233,14 +233,14 @@
   "habitats": {
     "banded_sentinels": {
       "raw_rock_tag": "better_cave_encounters:geology/banded_sentinels",
-      "ordinary": [
+      "former_ordinary": [
         "goety:frayed",
         "born_in_chaos_v1:decrepit_skeleton"
       ]
     },
     "black_stalking_caves": {
       "raw_rock_tag": "better_cave_encounters:geology/black_stalking_caves",
-      "ordinary": [
+      "former_ordinary": [
         "minecraft:spider",
         "born_in_chaos_v1:dread_hound",
         "alexscaves:corrodent",
@@ -249,7 +249,7 @@
     },
     "ivory_ossuary": {
       "raw_rock_tag": "better_cave_encounters:geology/ivory_ossuary",
-      "ordinary": [
+      "former_ordinary": [
         "born_in_chaos_v1:baby_skeleton",
         "born_in_chaos_v1:decrepit_skeleton",
         "goety:bone_spider",
@@ -258,7 +258,7 @@
     },
     "karst_nests": {
       "raw_rock_tag": "better_cave_encounters:geology/karst_nests",
-      "ordinary": [
+      "former_ordinary": [
         "minecraft:silverfish",
         "minecraft:spider",
         "twilightforest:pinch_beetle",
@@ -267,7 +267,7 @@
     },
     "mineral_rifts": {
       "raw_rock_tag": "better_cave_encounters:geology/mineral_rifts",
-      "ordinary": [
+      "former_ordinary": [
         "endermanoverhaul:cave_enderman",
         "minecraft:endermite",
         "cataclysm:endermaptera"
@@ -275,7 +275,7 @@
     },
     "ochre_tombs": {
       "raw_rock_tag": "better_cave_encounters:geology/ochre_tombs",
-      "ordinary": [
+      "former_ordinary": [
         "goety:rattled",
         "goety:frayed",
         "cataclysm:koboleton",
@@ -284,7 +284,7 @@
     },
     "red_hunting_grounds": {
       "raw_rock_tag": "better_cave_encounters:geology/red_hunting_grounds",
-      "ordinary": [
+      "former_ordinary": [
         "born_in_chaos_v1:dread_hound",
         "born_in_chaos_v1:baby_spider",
         "iceandfire:dread_beast"
@@ -292,7 +292,7 @@
     },
     "rubble_burrows": {
       "raw_rock_tag": "better_cave_encounters:geology/rubble_burrows",
-      "ordinary": [
+      "former_ordinary": [
         "minecraft:silverfish",
         "goety:web_spider",
         "alexscaves:corrodent",
@@ -301,7 +301,7 @@
     },
     "silt_carrion": {
       "raw_rock_tag": "better_cave_encounters:geology/silt_carrion",
-      "ordinary": [
+      "former_ordinary": [
         "born_in_chaos_v1:corpse_fly",
         "born_in_chaos_v1:baby_spider",
         "goety:crypt_slime"
@@ -309,11 +309,10 @@
     },
     "silver_haunt": {
       "raw_rock_tag": "better_cave_encounters:geology/silver_haunt",
-      "ordinary": [
+      "former_ordinary": [
         "goety:wraith",
         "born_in_chaos_v1:restless_spirit",
-        "goety:border_wraith",
-        "iceandfire:ghost"
+        "goety:border_wraith"
       ]
     }
   },

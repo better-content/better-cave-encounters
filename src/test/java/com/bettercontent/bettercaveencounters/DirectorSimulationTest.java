@@ -18,6 +18,7 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -75,6 +76,41 @@ class DirectorSimulationTest {
                 assertTrue(minutes >= band[0] && minutes <= band[1],
                         profile.name + " seed " + seed + " cadence " + minutes + " outside provisional band");
             }
+        }
+    }
+
+    @Test
+    void warnedWavesGainSpendAndRefillFasterWithoutRaisingActiveTarget() {
+        for (ProfileCase c : profiles()) for (double depth : List.of(0.0, 0.5, 1.0)) {
+            var profile = DirectorPolicy.scaleProfile(c.spec, depth, 0.5);
+            assertTrue(profile.budgetPerPlayer() > Math.round(DepthMath.lerp(8, c.spec.deepBudgetPerPlayer(), depth)));
+            assertTrue(profile.packetIntervalTicks() < c.spec.packetIntervalTicks());
+            assertEquals(Math.round(DepthMath.lerp(6, c.spec.deepActiveTargetPerPlayer(), depth)), profile.activeTargetPerPlayer());
+        }
+    }
+
+    @Test
+    void newPacingAdmitsMoreMobsInBudgetLimitedWaves() {
+        // Same roster, surroundings, three players and RNG for each pair. A higher budget alone
+        // need not deliver more bodies when caps, surge duration or species quotas bind.
+        int oldTotal = 0, newTotal = 0;
+        for (ProfileCase c : profiles()) for (long seed = 0; seed < 64; seed++) {
+            oldTotal += simulateRoster(c, seed, 0.5, true);
+            newTotal += simulateRoster(c, seed, 0.5, false);
+        }
+        assertTrue(newTotal > oldTotal, "matched simulated insertions: " + oldTotal + " -> " + newTotal);
+    }
+
+    @Test
+    void tinyHostilesAreDeepLimitedAndHaveAShallowAlternative() {
+        for (String name : List.of("end", "sculk")) {
+            var ecology = ECOLOGIES.get(name);
+            var tiny = ecology.roster().stream().filter(e -> e.entity().toString().equals(
+                    name.equals("end") ? "minecraft:endermite" : "minecraft:silverfish")).findFirst().orElseThrow();
+            assertTrue(tiny.minimumDepth() >= 0.55 && !tiny.allowsPacketCount(1) && !tiny.allowsEncounterCount(3, 1));
+            var shallow = ecology.pick(RandomSource.create(42), 0.0, false, ignored -> true);
+            assertNotNull(shallow);
+            assertNotEquals(tiny.entity(), shallow.entity());
         }
     }
 
@@ -367,8 +403,15 @@ class DirectorSimulationTest {
     }
 
     private static int simulateRoster(ProfileCase profileCase, long seed, double depth) {
+        return simulateRoster(profileCase, seed, depth, false);
+    }
+
+    private static int simulateRoster(ProfileCase profileCase, long seed, double depth, boolean previousPacing) {
         RandomSource random = RandomSource.create(seed);
         DirectorPolicy.Profile profile = DirectorPolicy.scaleProfile(profileCase.spec, depth, random.nextDouble());
+        if (previousPacing) profile = new DirectorPolicy.Profile(profile.warningTicks(), profile.surgeTicks(), profile.recoveryTicks(),
+                (int) Math.round(DepthMath.lerp(8, profileCase.spec.deepBudgetPerPlayer(), depth)), profile.activeTargetPerPlayer(),
+                profileCase.spec.packetIntervalTicks(), profile.maximizeDirections());
         DirectorPolicy.PopulationLimits limits = DirectorPolicy.scaleForPlayers(profile, 3, GLOBAL_CAP);
         int remainingBudget = limits.budget();
         int population = 0;

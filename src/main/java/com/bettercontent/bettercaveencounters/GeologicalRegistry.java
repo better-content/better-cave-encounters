@@ -13,11 +13,9 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -150,7 +148,7 @@ final class GeologicalRegistry extends SimpleJsonResourceReloadListener {
         Map<GeologicalDefinition, List<GeologicalDefinition.Entry>> eligible = new LinkedHashMap<>();
         sample.votes().forEach((habitat, votes) -> {
             List<GeologicalDefinition.Entry> entries = habitat.director().stream()
-                    .filter(e -> usable(e, false)).filter(e -> e.eligible(level, position, depth))
+                    .filter(GeologicalRegistry::usable).filter(e -> e.eligible(level, position, depth))
                     .filter(e -> allowHeavy || e.roster().role() != EcologyDefinition.Role.HEAVY)
                     .filter(e -> e.roster().cost() + e.offspring().credits() <= maximumCost)
                     .filter(e -> selectable.test(e.roster())).toList();
@@ -172,46 +170,16 @@ final class GeologicalRegistry extends SimpleJsonResourceReloadListener {
         throw new IllegalStateException("Geological draw lost probability mass");
     }
 
-    List<MobSpawnSettings.SpawnerData> ordinary(ServerLevel level, BlockPos position) {
-        Sample sample = sample(level, position);
-        if (!sample.mapped()) return List.of();
-        double depth = depth(level, position);
-        Map<ResourceLocation, Double> probabilities = GeologyWeights.combine(sample.votes(), habitat -> {
-            Map<ResourceLocation, Integer> weights = new LinkedHashMap<>();
-            habitat.ordinary().stream().filter(e -> usable(e, true)).filter(e -> e.eligible(level, position, depth))
-                    .forEach(e -> weights.put(e.roster().entity(), e.roster().selectionWeight()));
-            return weights;
-        });
-        List<MobSpawnSettings.SpawnerData> result = new ArrayList<>();
-        GeologyWeights.integerWeights(probabilities).forEach((id, weight) -> {
-            if (weight > 0) result.add(new MobSpawnSettings.SpawnerData(ForgeRegistries.ENTITY_TYPES.getValue(id), weight, 1, 1));
-        });
-        return result;
-    }
-
-    boolean ordinaryMember(ServerLevel level, BlockPos position, EntityType<?> type) {
-        Sample sample = sample(level, position);
-        if (!sample.mapped() || type.getCategory() != MobCategory.MONSTER || type.is(SpawnLocator.DENIED)) return false;
-        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(type);
-        double depth = depth(level, position);
-        return sample.votes().keySet().stream().flatMap(h -> h.ordinary().stream())
-                .anyMatch(e -> e.roster().entity().equals(id) && e.eligible(level, position, depth) && usable(e, true));
-    }
-
-    private static boolean usable(GeologicalDefinition.Entry entry, boolean ordinary) {
+    private static boolean usable(GeologicalDefinition.Entry entry) {
         if (!ForgeRegistries.ENTITY_TYPES.containsKey(entry.roster().entity())) return false;
         EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(entry.roster().entity());
         return type != null && !type.is(SpawnLocator.DENIED) && (type.getCategory() == MobCategory.MONSTER
-                || (!ordinary && entry.roster().role() == EcologyDefinition.Role.HEAVY && type.getCategory() == MobCategory.CREATURE));
+                || (entry.roster().role() == EcologyDefinition.Role.HEAVY && type.getCategory() == MobCategory.CREATURE));
     }
 
     record Choice(ResourceLocation habitat, GeologicalDefinition.Entry entry) {}
     record Sample(Map<GeologicalDefinition, Integer> votes, int mappedSamples, String fallback) {
         boolean mapped() { return fallback.equals("none"); }
-        double ordinaryAdmission() {
-            return mappedSamples == 0 ? 0 : votes.entrySet().stream()
-                    .mapToDouble(e -> e.getKey().ordinaryAdmission() * e.getValue() / mappedSamples).sum();
-        }
         String label() {
             return votes.entrySet().stream().map(e -> e.getKey().id() + ":" + e.getValue())
                     .collect(java.util.stream.Collectors.joining(","));

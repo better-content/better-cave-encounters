@@ -249,7 +249,8 @@ final class SpawnLocator {
                 .getMobs(MobCategory.MONSTER).getRandom(random);
         if (selected.isEmpty()) return null;
         EntityType<?> type = selected.get().type;
-        if (type.is(DENIED)) return null;
+        // Tiny hostiles belong only to authored deep rosters, where packet and family quotas apply.
+        if (type.is(DENIED) || type == EntityType.SILVERFISH || type == EntityType.ENDERMITE) return null;
         Mob preview = type.create(level) instanceof Mob created ? created : null;
         if (preview == null) return null;
         double health = preview.getMaxHealth();

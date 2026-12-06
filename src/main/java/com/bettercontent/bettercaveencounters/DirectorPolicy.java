@@ -39,10 +39,11 @@ final class DirectorPolicy {
         int warningRange = Math.max(0, spec.warningMaximumSeconds - spec.warningMinimumSeconds);
         int warning = spec.warningMinimumSeconds
                 + Math.min(warningRange, (int) Math.floor(DepthMath.clamp(warningRoll, 0.0, Math.nextDown(1.0)) * (warningRange + 1)));
-        int budget = (int) Math.round(DepthMath.lerp(8, spec.deepBudgetPerPlayer, depth));
+        // Concentrate cave fights in warned surges. Extra spend does not raise concurrency or admission caps.
+        int budget = (int) Math.round(1.1 * DepthMath.lerp(8, spec.deepBudgetPerPlayer, depth));
         int active = (int) Math.round(DepthMath.lerp(6, spec.deepActiveTargetPerPlayer, depth));
         return new Profile(warning * 20, spec.surgeSeconds * 20, spec.recoverySeconds * 20,
-                budget, active, spec.packetIntervalTicks, spec.maximizeDirections);
+                budget, active, Math.max(1, (int) Math.round(0.9 * spec.packetIntervalTicks)), spec.maximizeDirections);
     }
 
     static PopulationLimits scaleForPlayers(Profile profile, int playerCount, int globalCap) {

@@ -23,7 +23,7 @@ record GeologicalDefinition(ResourceLocation id, TagKey<Block> rocks, double ord
         director = List.copyOf(director);
         if (!Double.isFinite(ordinaryAdmission) || ordinaryAdmission < 0 || ordinaryAdmission > 1)
             throw new IllegalArgumentException("Invalid ordinary admission probability: " + id);
-        if (ordinary.isEmpty() || director.isEmpty()) throw new IllegalArgumentException("Empty geological roster: " + id);
+        if (director.isEmpty()) throw new IllegalArgumentException("Empty geological roster: " + id);
         if (ordinary.stream().anyMatch(e -> e.roster().role() == EcologyDefinition.Role.HEAVY))
             throw new IllegalArgumentException("Heavy in ordinary roster: " + id);
     }
@@ -33,7 +33,9 @@ record GeologicalDefinition(ResourceLocation id, TagKey<Block> rocks, double ord
         if (root.get("schema_version").getAsInt() != 1) throw new IllegalArgumentException("Unsupported geological schema");
         return new GeologicalDefinition(id, TagKey.create(Registries.BLOCK,
                 new ResourceLocation(root.get("raw_rock_tag").getAsString())),
-                root.get("ordinary_admission").getAsDouble(), entries(root, "ordinary"), entries(root, "director"));
+                // Accept older data packs, but ordinary entries are never submitted to natural spawning.
+                root.has("ordinary_admission") ? root.get("ordinary_admission").getAsDouble() : 0,
+                root.has("ordinary") ? entries(root, "ordinary") : List.of(), entries(root, "director"));
     }
 
     private static List<Entry> entries(JsonObject root, String field) {
