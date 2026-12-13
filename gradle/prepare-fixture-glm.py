@@ -99,11 +99,12 @@ def project(scope, profile, root_index, inventory, root_override):
     """Selection is declaration INTERSECT explicit Root membership, before resource/type checks."""
     spec = scope['profiles'][profile]
     root_ids = root_index['entries']
-    # The pack retired the unrelated Chemlib nuclear-state modifier. Keep the
-    # current 225-entry Root and its strict unique-ID/own-domain closure checks.
-    require(root_index['replace'] is True and len(root_ids) == 225 and len(set(root_ids)) == 225
-            and 'better_chemlib_hazards:placed_nuclear_state' not in root_ids,
-            'Canonical Root225 policy missing/duplicate/changed schema')
+    # The pack retired these modifiers outside the two fixture domains.
+    retired = {'better_chemlib_hazards:placed_nuclear_state',
+               'projectvibrantjourneys:straw_from_short_grass', 'tacz:loot_table_injector'}
+    require(root_index['replace'] is True and len(root_ids) == 223 and len(set(root_ids)) == 223
+            and retired.isdisjoint(root_ids),
+            'Canonical Root223 policy missing/duplicate/changed schema')
     declarations = {}
     for component in inventory:
         for index in component['indexes']:
