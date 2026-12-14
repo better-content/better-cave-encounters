@@ -115,7 +115,8 @@ profiles.each { name, value ->
         }
     }
 }
-// The isolated geology KubeJS copy receives its explicit38 projection; Root226 remains untouched.
+// Only the required fixed-top fixture pack should supply the projected index.
+// Keep the canonical input outside the KubeJS overlay so it cannot shadow that owner.
 tasks.named('prepareGeologicalInputs').configure {
     dependsOn(prepare)
     doLast {
@@ -125,10 +126,12 @@ tasks.named('prepareGeologicalInputs').configure {
         // become an invalid modifier definition during SimpleJsonResourceReloadListener scan.
         def parent = new File(project.ext.caveFixtureGlmGeologyRun, '.retained-source-inputs/root-parent-global-loot-modifiers.json')
         parent.parentFile.mkdirs()
-        java.nio.file.Files.copy(destination.toPath(), parent.toPath())
-        java.nio.file.Files.write(destination.toPath(), source.bytes, java.nio.file.StandardOpenOption.WRITE, java.nio.file.StandardOpenOption.TRUNCATE_EXISTING)
+        java.nio.file.Files.move(destination.toPath(), parent.toPath())
         def originalReceipt = new File(project.ext.caveFixtureGlmGeologyRun, 'qualification-inputs.json')
         def manifest = new JsonSlurper().parse(new File(base, 'geology/manifest.json'))
+        if (MessageDigest.getInstance('SHA-256').digest(source.bytes).encodeHex().toString() != manifest.index_sha256 ||
+            MessageDigest.getInstance('SHA-256').digest(parent.bytes).encodeHex().toString() != manifest.canonical_root_index_sha256)
+            throw new GradleException('Geological fixture GLM index or retained parent changed')
         def receipt = [schema: 'bc.cave.isolated_glm_projection.v1',
             original_input_receipt_sha256: MessageDigest.getInstance('SHA-256').digest(originalReceipt.bytes).encodeHex().toString(),
             canonical_root_index_sha256: manifest.canonical_root_index_sha256,

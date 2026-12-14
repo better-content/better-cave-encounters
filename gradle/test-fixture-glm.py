@@ -35,12 +35,20 @@ def controls(bindings, root):
         invoke = lambda items=inventory, policy=root_index, override=lambda resource: False: GLM.project(scope, name, policy, items, override)
         result = invoke()
         assert len(result['rows']) == {'legacy': 29, 'geology': 38}[name]
-        assert len(result['explicit_exclusions']) == 4
-        assert all('goety:' + key in result['explicit_exclusions'] for key in
-                   ('chill_fabric_dig', 'dark_fabric_dig', 'gale_fabric_dig', 'jade_dig'))
+        # Goety 2.5.61.1 no longer declares the four missing definitions.
+        assert result['explicit_exclusions'] == ['tconstruct:tasty_bacon']
+        omitted, = result['excluded_original_resources']
+        assert omitted['id'] == 'tconstruct:tasty_bacon' and not omitted['original_definition_missing']
+        assert omitted['reason'] == 'explicit_canonical_Root_nonmembership'
         assert result['gameplay_effect_acceptance'] is False
-        assert len(result['excluded_original_resources']) == 4 and all(item['original_definition_missing']
-            and item['reason'] == 'explicit_canonical_Root_nonmembership' for item in result['excluded_original_resources'])
+        for key in ('chill_fabric_dig', 'dark_fabric_dig', 'gale_fabric_dig', 'jade_dig'):
+            retired = 'goety:' + key
+            assert retired not in root_index['entries']
+            broken = copy.deepcopy(inventory)
+            index = next(idx for item in broken for idx in item['indexes'] if 'goety:instant_pick' in idx['entries'])
+            assert retired not in index['entries']
+            index['entries'].append(retired)
+            rejects(lambda: invoke(broken))
         assertions += 5
         # An included resource may never become an exclusion because a file/type/registrar failed.
         row = result['rows'][0]

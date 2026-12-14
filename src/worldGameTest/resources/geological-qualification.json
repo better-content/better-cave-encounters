@@ -70,6 +70,10 @@
       "coordinate": "curse.maven:the-twilight-forest-227639:5468648"
     },
     {
+      "pin": "mods/subterranean-wilderness-revival.pw.toml",
+      "coordinate": "curse.maven:subterranean-wilderness-revival-1496336:9517024"
+    },
+    {
       "pin": "mods/unearthed.pw.toml",
       "coordinate": "curse.maven:unearthed-406825:8135710"
     },
@@ -104,6 +108,8 @@
   ],
   "pack_inputs": [
     "kubejs/data/better_cave_encounters/**",
+    "kubejs/data/unearthed/tags/items/iron_ores.json",
+    "kubejs/data/unearthed/tags/items/gold_ores.json",
     "kubejs/data/better_compat_fixes/tags/entity_types/legacy_underground_ambient_denied.json",
     "kubejs/server_scripts/policy/global_loot_progression.js",
     "kubejs/data/forge/loot_modifiers/global_loot_modifiers.json",

@@ -98,12 +98,7 @@
         "tconstruct:modifier_hook",
         "tconstruct:wither_bone"
       ],
-      "explicit_exclusions": [
-        "goety:chill_fabric_dig",
-        "goety:dark_fabric_dig",
-        "goety:gale_fabric_dig",
-        "goety:jade_dig"
-      ],
+      "explicit_exclusions": ["tconstruct:tasty_bacon"],
       "typed_ids": [
         "condition|forge:loot_table_id",
         "condition|mantle:block_tag",
@@ -250,6 +245,13 @@
           "root_pin": "mods/tinkers-construct.pw.toml"
         },
         {
+          "coordinate": "curse.maven:subterranean-wilderness-revival-1496336:9517024",
+          "sha256": "1f389619f4c273da1a4f34b7a91976503304f05e0d45f2128a4d5eafd211f1c3",
+          "root_pin": "mods/subterranean-wilderness-revival.pw.toml",
+          "mod_id": "subwild",
+          "required_dependencies": ["forge", "minecraft"]
+        },
+        {
           "coordinate": "curse.maven:unearthed-406825:8135710",
           "sha256": "6008ea2cd696496fb6515c060c6dc3e4468c64044865d41c2382f34b82c3f845",
           "root_pin": "mods/unearthed.pw.toml",
@@ -307,12 +309,7 @@
         "twilightforest:fiery_pick_smelting",
         "twilightforest:giant_pick_grouping"
       ],
-      "explicit_exclusions": [
-        "goety:chill_fabric_dig",
-        "goety:dark_fabric_dig",
-        "goety:gale_fabric_dig",
-        "goety:jade_dig"
-      ],
+      "explicit_exclusions": ["tconstruct:tasty_bacon"],
       "typed_ids": [
         "condition|forge:loot_table_id",
         "condition|mantle:block_tag",
@@ -485,7 +482,7 @@
     },
     "com.Polarice3.Goety.Goety": {
       "coordinate": "curse.maven:goety-586095:9943040",
-      "sha256": "e32705644eb213b67a325809df29e478f573b77554ffcce8fac396e8651c38b9"
+      "sha256": "aefb0db29a243d2e5527dabdf353b6876e8f746a78f45a1ebbbcc8e0240dd502"
     },
     "com.Polarice3.Goety.init.ModLootModifier$InstantPickModifier": {
       "coordinate": "curse.maven:goety-586095:9943040",
@@ -501,7 +498,7 @@
     },
     "slimeknights.mantle.Mantle": {
       "coordinate": "curse.maven:mantle-74924:9446748",
-      "sha256": "59e1d0bee1b47d0dcf63094fd2a82c8c7231ed6077228adabf6ae85428fafb3f"
+      "sha256": "acdcbe5acbdff1f5aaedd158a27e65034064bc1ac4e78df7f93fdf5a2262032d"
     },
     "slimeknights.mantle.loot.ReplaceItemLootModifier": {
       "coordinate": "curse.maven:mantle-74924:9446748",
@@ -509,15 +506,15 @@
     },
     "slimeknights.tconstruct.tools.TinkerModifiers": {
       "coordinate": "curse.maven:tinkers-construct-74072:8944121",
-      "sha256": "733e3a56afc6bb32a42097d99cdb6734a52e8bd8d684e4cfb66eddd33e98e281"
+      "sha256": "b1709d1b928550ab173410a1b84c20eee5dba03f3f1fbba49206fe85d33f379e"
     },
     "slimeknights.tconstruct.tools.modifiers.ModifierLootModifier": {
       "coordinate": "curse.maven:tinkers-construct-74072:8944121",
-      "sha256": "e7f92e6afb3355acbb20cb9e416f046ba9f9f47d09cfcf2d8ad9fd8422f494bb"
+      "sha256": "c51bdb0dfb69341007cc3299410e198d3dfe63f4e050ff967b9231ac29d7175c"
     },
     "slimeknights.tconstruct.TConstruct": {
       "coordinate": "curse.maven:tinkers-construct-74072:8944121",
-      "sha256": "8f708c9e25e0c0dc4d12c02e1629c0637e54cff6f34cb8f18713ba12398c611f"
+      "sha256": "9f2cbf7d42bfe6656a702617f2f2f8efdc248379095481a43ce15dc081db11ba"
     },
     "com.github.alexmodguy.alexscaves.server.misc.ACLootTableRegistry": {
       "coordinate": "curse.maven:alexs-caves-924854:5848216",
@@ -561,11 +558,11 @@
     },
     "slimeknights.tconstruct.common.TinkerModule": {
       "coordinate": "curse.maven:tinkers-construct-74072:8944121",
-      "sha256": "9a9b2e8a8f37cef9f68e8fb82e267dfe56bcbec974f0ee685519ebf04eb74f17"
+      "sha256": "e824e443d621443068aeb08a535f3e02c9d778a8d7602a3f6a939bb313d667e5"
     },
     "slimeknights.tconstruct.shared.TinkerCommons": {
       "coordinate": "curse.maven:tinkers-construct-74072:8944121",
-      "sha256": "dafd42dac141c7bab06348301e453d06e5f9b2490a494bec7fbe80e62805453e"
+      "sha256": "1d8667fec17ab671c7e52e1ce4a48efed065c7ca6e01c5d98fe778e3b2f22fab"
     },
     "twilightforest.init.TFLoot": {
       "coordinate": "curse.maven:the-twilight-forest-227639:5468648",
