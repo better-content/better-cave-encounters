@@ -18,7 +18,7 @@ import java.util.Set;
 
 /** Optional native target; check the actual procedure ABI before the required Mixin is applied. */
 public final class CaveMixinPlugin implements IMixinConfigPlugin {
-    private static final String TARGET = "net.mcreator.thedeepvoid.procedures.DamnedOnInitialEntitySpawnProcedure";
+    private static final String TARGET = "net.sombrius.thedeepvoid.procedures.DamnedOnInitialEntitySpawnProcedure";
     private static final String MIXIN = "com.bettercontent.bettercaveencounters.mixin.DamnedInitialRootMixin";
     private static final String METHOD = "(Lnet/minecraft/world/level/LevelAccessor;DDDLnet/minecraft/world/entity/Entity;)V";
     private static final String SPAWN = "(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/MobSpawnType;)Lnet/minecraft/world/entity/Entity;";
@@ -60,8 +60,8 @@ public final class CaveMixinPlugin implements IMixinConfigPlugin {
         int ordinal = 0;
         for (AbstractInsnNode instruction : method.instructions) {
             if (instruction instanceof TypeInsnNode type && type.getOpcode() == Opcodes.INSTANCEOF
-                    && type.desc.equals("net/mcreator/thedeepvoid/entity/DamnedEntity")) guarded = true;
-            if (instruction instanceof FieldInsnNode field && field.owner.equals("net/mcreator/thedeepvoid/init/TheDeepVoidModEntities")
+                    && type.desc.equals("net/sombrius/thedeepvoid/entity/DamnedEntity")) guarded = true;
+            if (instruction instanceof FieldInsnNode field && field.owner.equals("net/sombrius/thedeepvoid/init/TheDeepVoidModEntities")
                     && VARIANTS.contains(field.name)) {
                 if (field.getOpcode() != Opcodes.GETSTATIC || !field.desc.equals("Lnet/minecraftforge/registries/RegistryObject;"))
                     throw new IllegalStateException("Deep Void variant registry field changed");

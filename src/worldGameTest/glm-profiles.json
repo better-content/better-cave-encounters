@@ -25,20 +25,20 @@
           "root_pin": null
         },
         {
-          "coordinate": "curse.maven:geckolib-388172:8285794",
-          "sha256": "c04abba4fd354dd8c0e8a732f1f05f4dca893d2e1d962b2ab128bbd411478747",
+          "coordinate": "curse.maven:geckolib-388172:9842853",
+          "sha256": "6a7b96faf47ff6f925a0934795a3a61fca098fb82881f5be5b48bb6e18ab4019",
           "root_pin": "mods/geckolib.pw.toml",
           "mod_id": "geckolib",
           "required_dependencies": ["forge", "minecraft"]
         },
         {
-          "coordinate": "curse.maven:goety-586095:8087429",
-          "sha256": "2d1a9c2621980af2425ebbb1fde62b6a12ce90f4733120d953a2af2b5cbf28a9",
+          "coordinate": "curse.maven:goety-586095:9943040",
+          "sha256": "9702cabd1e7b9a8ab923d838ade4bc46f4efc3c327b45a843061343c7525c1af",
           "root_pin": "mods/goety.pw.toml"
         },
         {
-          "coordinate": "curse.maven:mantle-74924:7563777",
-          "sha256": "6052e47c3981064bd5213728eaa3c5418289f6f85b07a1cd4dd1505239248838",
+          "coordinate": "curse.maven:mantle-74924:9446748",
+          "sha256": "7006205556fef70b0d8c3dc96f6bc98707168e0b74f580d83a97857580d0c49d",
           "root_pin": "mods/mantle.pw.toml"
         },
         {
@@ -47,13 +47,13 @@
           "root_pin": "mods/quark.pw.toml"
         },
         {
-          "coordinate": "curse.maven:the-deep-void-982999:8507128",
-          "sha256": "018c80220b13abba85ddeba05a7d4850e2b989d9a14d6f008d65e2e94000f375",
+          "coordinate": "curse.maven:the-deep-void-982999:10193940",
+          "sha256": "6ed7d9bf62418adff5a829ab6df474ea62d51432842f1babc2889da6616faf2e",
           "root_pin": "mods/the-deep-void.pw.toml"
         },
         {
-          "coordinate": "curse.maven:tinkers-construct-74072:7449219",
-          "sha256": "653b49d73481a1325ba78adc7273dee6c765a51bafdf264a7510576d6ef91c43",
+          "coordinate": "curse.maven:tinkers-construct-74072:8944121",
+          "sha256": "474bb3e14646be1b4e343aa0d3a8482ff5db6350da19355fac6c5ddd2050ac19",
           "root_pin": "mods/tinkers-construct.pw.toml"
         },
         {
@@ -162,8 +162,8 @@
           "root_pin": "mods/curios.pw.toml"
         },
         {
-          "coordinate": "curse.maven:geckolib-388172:8285794",
-          "sha256": "c04abba4fd354dd8c0e8a732f1f05f4dca893d2e1d962b2ab128bbd411478747",
+          "coordinate": "curse.maven:geckolib-388172:9842853",
+          "sha256": "6a7b96faf47ff6f925a0934795a3a61fca098fb82881f5be5b48bb6e18ab4019",
           "root_pin": "mods/geckolib.pw.toml",
           "mod_id": "geckolib",
           "required_dependencies": ["forge", "minecraft"]
@@ -174,8 +174,8 @@
           "root_pin": "mods/global-gamerules.pw.toml"
         },
         {
-          "coordinate": "curse.maven:goety-586095:8087429",
-          "sha256": "2d1a9c2621980af2425ebbb1fde62b6a12ce90f4733120d953a2af2b5cbf28a9",
+          "coordinate": "curse.maven:goety-586095:9943040",
+          "sha256": "9702cabd1e7b9a8ab923d838ade4bc46f4efc3c327b45a843061343c7525c1af",
           "root_pin": "mods/goety.pw.toml"
         },
         {
@@ -191,8 +191,8 @@
           "root_pin": "mods/ice-and-fire-dragons.pw.toml"
         },
         {
-          "coordinate": "curse.maven:in-control-257356:9321498",
-          "sha256": "9ec708e1fb194d9fed9ee776b4fb7d44769dce6f3b97b5ba1192b0ebbedfc368",
+          "coordinate": "curse.maven:in-control-257356:10281871",
+          "sha256": "bec68387ad0a8e078b2189f2d4fbf4b3fec928d0496ccd2e982aec7d4cbf2f1d",
           "root_pin": "mods/in-control.pw.toml",
           "mod_id": "incontrol",
           "required_dependencies": ["forge"]
@@ -215,8 +215,8 @@
           "root_pin": "mods/lootjs.pw.toml"
         },
         {
-          "coordinate": "curse.maven:mantle-74924:7563777",
-          "sha256": "6052e47c3981064bd5213728eaa3c5418289f6f85b07a1cd4dd1505239248838",
+          "coordinate": "curse.maven:mantle-74924:9446748",
+          "sha256": "7006205556fef70b0d8c3dc96f6bc98707168e0b74f580d83a97857580d0c49d",
           "root_pin": "mods/mantle.pw.toml"
         },
         {
@@ -245,8 +245,8 @@
           "root_pin": "mods/the-twilight-forest.pw.toml"
         },
         {
-          "coordinate": "curse.maven:tinkers-construct-74072:7449219",
-          "sha256": "653b49d73481a1325ba78adc7273dee6c765a51bafdf264a7510576d6ef91c43",
+          "coordinate": "curse.maven:tinkers-construct-74072:8944121",
+          "sha256": "474bb3e14646be1b4e343aa0d3a8482ff5db6350da19355fac6c5ddd2050ac19",
           "root_pin": "mods/tinkers-construct.pw.toml"
         },
         {
@@ -476,47 +476,47 @@
   },
   "original_class_witnesses": {
     "com.Polarice3.Goety.init.ModLootModifier": {
-      "coordinate": "curse.maven:goety-586095:8087429",
+      "coordinate": "curse.maven:goety-586095:9943040",
       "sha256": "cd83b165b05d92d9e8273511e90541da8878a8be7cc45f46dcee555cde32f549"
     },
     "com.Polarice3.Goety.common.loot.AddItemLootModifier": {
-      "coordinate": "curse.maven:goety-586095:8087429",
+      "coordinate": "curse.maven:goety-586095:9943040",
       "sha256": "8b7407f70e863b17e705536a9fde3180aa3eb9b74a23251f10fff0e61c803208"
     },
     "com.Polarice3.Goety.Goety": {
-      "coordinate": "curse.maven:goety-586095:8087429",
+      "coordinate": "curse.maven:goety-586095:9943040",
       "sha256": "e32705644eb213b67a325809df29e478f573b77554ffcce8fac396e8651c38b9"
     },
     "com.Polarice3.Goety.init.ModLootModifier$InstantPickModifier": {
-      "coordinate": "curse.maven:goety-586095:8087429",
+      "coordinate": "curse.maven:goety-586095:9943040",
       "sha256": "880e40ec107eaadebfcaa73f9b5cafb57a6f5731ec93503fbabf49ca50e3988f"
     },
     "slimeknights.mantle.loot.MantleLoot": {
-      "coordinate": "curse.maven:mantle-74924:7563777",
+      "coordinate": "curse.maven:mantle-74924:9446748",
       "sha256": "54b553849ac27b1184404c2f5168ea0a6aa773d92eaa4ddfc6953c70fdbc9a84"
     },
     "slimeknights.mantle.loot.AddEntryLootModifier": {
-      "coordinate": "curse.maven:mantle-74924:7563777",
+      "coordinate": "curse.maven:mantle-74924:9446748",
       "sha256": "46443335d6690c8ce9ca0a7c60360ab8c369ab229d907c27b1fa3e51754ab7e6"
     },
     "slimeknights.mantle.Mantle": {
-      "coordinate": "curse.maven:mantle-74924:7563777",
+      "coordinate": "curse.maven:mantle-74924:9446748",
       "sha256": "59e1d0bee1b47d0dcf63094fd2a82c8c7231ed6077228adabf6ae85428fafb3f"
     },
     "slimeknights.mantle.loot.ReplaceItemLootModifier": {
-      "coordinate": "curse.maven:mantle-74924:7563777",
+      "coordinate": "curse.maven:mantle-74924:9446748",
       "sha256": "f2cc9e3e116a28fd9ed8795d4ad6993e9c1fd27249e096c86115b4f0655f7183"
     },
     "slimeknights.tconstruct.tools.TinkerModifiers": {
-      "coordinate": "curse.maven:tinkers-construct-74072:7449219",
+      "coordinate": "curse.maven:tinkers-construct-74072:8944121",
       "sha256": "733e3a56afc6bb32a42097d99cdb6734a52e8bd8d684e4cfb66eddd33e98e281"
     },
     "slimeknights.tconstruct.tools.modifiers.ModifierLootModifier": {
-      "coordinate": "curse.maven:tinkers-construct-74072:7449219",
+      "coordinate": "curse.maven:tinkers-construct-74072:8944121",
       "sha256": "e7f92e6afb3355acbb20cb9e416f046ba9f9f47d09cfcf2d8ad9fd8422f494bb"
     },
     "slimeknights.tconstruct.TConstruct": {
-      "coordinate": "curse.maven:tinkers-construct-74072:7449219",
+      "coordinate": "curse.maven:tinkers-construct-74072:8944121",
       "sha256": "8f708c9e25e0c0dc4d12c02e1629c0637e54cff6f34cb8f18713ba12398c611f"
     },
     "com.github.alexmodguy.alexscaves.server.misc.ACLootTableRegistry": {
@@ -552,19 +552,19 @@
       "sha256": "a766ea6485ceb3231a9f96eca7f771364e6961bcbb748ebabf1412a12da4d9c0"
     },
     "slimeknights.mantle.registration.adapter.RegistryAdapter": {
-      "coordinate": "curse.maven:mantle-74924:7563777",
+      "coordinate": "curse.maven:mantle-74924:9446748",
       "sha256": "0685477a6f32ee3dad5303992575d2f1fc4960ba1620ef65c33d810c26922f10"
     },
     "slimeknights.mantle.registration.deferred.SynchronizedDeferredRegister": {
-      "coordinate": "curse.maven:mantle-74924:7563777",
+      "coordinate": "curse.maven:mantle-74924:9446748",
       "sha256": "82f843c56ff521d3454e5bb47f10e4b7cdab9ce63598391adbfb4ff3e2e1c8dc"
     },
     "slimeknights.tconstruct.common.TinkerModule": {
-      "coordinate": "curse.maven:tinkers-construct-74072:7449219",
+      "coordinate": "curse.maven:tinkers-construct-74072:8944121",
       "sha256": "9a9b2e8a8f37cef9f68e8fb82e267dfe56bcbec974f0ee685519ebf04eb74f17"
     },
     "slimeknights.tconstruct.shared.TinkerCommons": {
-      "coordinate": "curse.maven:tinkers-construct-74072:7449219",
+      "coordinate": "curse.maven:tinkers-construct-74072:8944121",
       "sha256": "dafd42dac141c7bab06348301e453d06e5f9b2490a494bec7fbe80e62805453e"
     },
     "twilightforest.init.TFLoot": {

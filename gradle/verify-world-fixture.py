@@ -32,9 +32,9 @@ def check_deep_void(pin, archive):
     profile = json.loads((ROOT / 'src/worldGameTest/world-profile-inputs.json').read_text())
     spec = profile['deep_void']
     require(spec['pin'] == 'mods/the-deep-void.pw.toml'
-            and spec['coordinate'] == 'curse.maven:the-deep-void-982999:8507128', 'Wrong approved Deep Void input')
+            and spec['coordinate'] == 'curse.maven:the-deep-void-982999:10193940', 'Wrong approved Deep Void input')
     data = tomllib.loads(pin.read_text())
-    require(data['update']['curseforge'] == {'file-id': 8507128, 'project-id': 982999}, 'Root pin coordinate changed')
+    require(data['update']['curseforge'] == {'file-id': 10193940, 'project-id': 982999}, 'Root pin coordinate changed')
     require(data['download']['hash-format'] == 'sha1', 'Root pin hash format changed')
     require(hashlib.sha1(archive.read_bytes()).hexdigest() == data['download']['hash'], 'Deep Void archive does not match actual root pin')
     with zipfile.ZipFile(archive) as z:
@@ -265,7 +265,7 @@ def main():
             require(not args.pin_proof.exists() or args.pin_proof.read_text() == text, 'Refusing to replace immutable pin proof')
             if not args.pin_proof.exists():
                 args.pin_proof.write_text(text)
-        print('Actual root Deep Void8507128 pin/archive/mandatory metadata closure PASS', proof)
+        print('Actual root Deep Void10193940 pin/archive/mandatory metadata closure PASS', proof)
     if args.runtime_archive is not None:
         require_archive(args.runtime_archive)
     if args.sources_archive is not None:

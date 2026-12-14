@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Pseudo
-@Mixin(targets = "net.mcreator.thedeepvoid.procedures.DamnedOnInitialEntitySpawnProcedure", remap = false)
+@Mixin(targets = "net.sombrius.thedeepvoid.procedures.DamnedOnInitialEntitySpawnProcedure", remap = false)
 public abstract class DamnedInitialRootMixin {
     @WrapOperation(
             method = "execute(Lnet/minecraft/world/level/LevelAccessor;DDDLnet/minecraft/world/entity/Entity;)V",

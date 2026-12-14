@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Original archive bytes and actual AP output only; never loads/initializes a vendor entity. */
 class NativeInitialRootAbiTest {
- private static final String PROCEDURE="net/mcreator/thedeepvoid/procedures/DamnedOnInitialEntitySpawnProcedure";
+ private static final String PROCEDURE="net/sombrius/thedeepvoid/procedures/DamnedOnInitialEntitySpawnProcedure";
  private static final String DESC="(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/MobSpawnType;)Lnet/minecraft/world/entity/Entity;";
  private static Path input(String property) {String value=System.getProperty(property);assertNotNull(value,"Missing authoritative input "+property);return Path.of(value);}
  private ClassNode read(String resource) throws Exception {
@@ -40,8 +40,8 @@ class NativeInitialRootAbiTest {
   List<Integer> random=new ArrayList<>(),spawn=new ArrayList<>(),discard=new ArrayList<>();List<String> variants=new ArrayList<>();
   List<LabelNode> exits=new ArrayList<>();boolean guarded=false;int index=0;
   for(var instruction:method.instructions) {
-   if(instruction instanceof TypeInsnNode type &&type.getOpcode()==Opcodes.INSTANCEOF&&type.desc.equals("net/mcreator/thedeepvoid/entity/DamnedEntity"))guarded=true;
-   if(instruction instanceof FieldInsnNode field &&field.owner.equals("net/mcreator/thedeepvoid/init/TheDeepVoidModEntities")
+   if(instruction instanceof TypeInsnNode type &&type.getOpcode()==Opcodes.INSTANCEOF&&type.desc.equals("net/sombrius/thedeepvoid/entity/DamnedEntity"))guarded=true;
+   if(instruction instanceof FieldInsnNode field &&field.owner.equals("net/sombrius/thedeepvoid/init/TheDeepVoidModEntities")
        &&List.of("CROSS_EYES","BIG_EYE","MULTIPLE_EYES","FOUR_EYES").contains(field.name))variants.add(field.name);
    if(instruction instanceof MethodInsnNode call) {
     if(call.owner.equals("java/lang/Math")&&call.name.equals("random"))random.add(index);
@@ -59,12 +59,12 @@ class NativeInitialRootAbiTest {
  }
  @Test void fourNativeVariantClassesAreNotDamnedSubclasses() throws Exception {
   for(String variant:List.of("CrossEyesEntity","BigEyeEntity","MultipleEyesEntity","FourEyesEntity")) {
-   var node=read("net/mcreator/thedeepvoid/entity/"+variant);assertEquals("net/minecraft/world/entity/monster/Monster",node.superName);
+   var node=read("net/sombrius/thedeepvoid/entity/"+variant);assertEquals("net/minecraft/world/entity/monster/Monster",node.superName);
   }
  }
  @Test void originalAndAllFourBodiesInheritNativeNavigationAndPathfindingCallbacks() throws Exception {
   for(String variant:List.of("DamnedEntity","CrossEyesEntity","BigEyeEntity","MultipleEyesEntity","FourEyesEntity")) {
-   var node=read("net/mcreator/thedeepvoid/entity/"+variant);
+   var node=read("net/sombrius/thedeepvoid/entity/"+variant);
    assertEquals("net/minecraft/world/entity/monster/Monster",node.superName);
    for(var method:node.methods) {
     assertNotEquals("(Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/entity/ai/navigation/PathNavigation;",method.desc,variant);

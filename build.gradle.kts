@@ -204,15 +204,15 @@ dependencies {
     testRuntimeOnly(fg.deobf("bettercontent.local:better-compat-fixes:0.1.9"))
 
     add("worldGameTestRuntimeOnly", fg.deobf("curse.maven:born-in-chaos-686437:7917933"))
-    add("worldGameTestRuntimeOnly", fg.deobf("curse.maven:goety-586095:8087429"))
+    add("worldGameTestRuntimeOnly", fg.deobf("curse.maven:goety-586095:9943040"))
     // All six authored ecologies, including the current pinned Deep Void, are mandatory here.
     add("worldGameTestRuntimeOnly", fg.deobf(worldDeepVoid["coordinate"].toString()))
     add(pinnedWorldDeepVoid.name, worldDeepVoid["coordinate"].toString())
     add("worldGameTestRuntimeOnly", fg.deobf("curse.maven:quark-243121:6427817"))
     add("worldGameTestRuntimeOnly", fg.deobf("curse.maven:zeta-968868:7335229"))
-    add("worldGameTestRuntimeOnly", fg.deobf("curse.maven:tinkers-construct-74072:7449219"))
-    add("worldGameTestRuntimeOnly", fg.deobf("curse.maven:mantle-74924:7563777"))
-    add("worldGameTestRuntimeOnly", fg.deobf("curse.maven:geckolib-388172:8285794"))
+    add("worldGameTestRuntimeOnly", fg.deobf("curse.maven:tinkers-construct-74072:8944121"))
+    add("worldGameTestRuntimeOnly", fg.deobf("curse.maven:mantle-74924:9446748"))
+    add("worldGameTestRuntimeOnly", fg.deobf("curse.maven:geckolib-388172:9842853"))
     add("worldGameTestRuntimeOnly", fg.deobf("curse.maven:curios-api-309927:6418456"))
     add("worldGameTestRuntimeOnly", fg.deobf(
             "com.teamresourceful.resourcefullib:resourcefullib-forge-1.20.1:2.1.29"))

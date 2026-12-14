@@ -7,7 +7,7 @@
     },
     {
       "pin": "mods/goety.pw.toml",
-      "coordinate": "curse.maven:goety-586095:8087429"
+      "coordinate": "curse.maven:goety-586095:9943040"
     },
     {
       "pin": "mods/quark.pw.toml",
@@ -19,15 +19,15 @@
     },
     {
       "pin": "mods/tinkers-construct.pw.toml",
-      "coordinate": "curse.maven:tinkers-construct-74072:7449219"
+      "coordinate": "curse.maven:tinkers-construct-74072:8944121"
     },
     {
       "pin": "mods/mantle.pw.toml",
-      "coordinate": "curse.maven:mantle-74924:7563777"
+      "coordinate": "curse.maven:mantle-74924:9446748"
     },
     {
       "pin": "mods/geckolib.pw.toml",
-      "coordinate": "curse.maven:geckolib-388172:8285794"
+      "coordinate": "curse.maven:geckolib-388172:9842853"
     },
     {
       "pin": "mods/curios.pw.toml",
@@ -99,7 +99,7 @@
     },
     {
       "pin": "mods/in-control.pw.toml",
-      "coordinate": "curse.maven:in-control-257356:9321498"
+      "coordinate": "curse.maven:in-control-257356:10281871"
     }
   ],
   "pack_inputs": [
