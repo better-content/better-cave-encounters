@@ -245,6 +245,27 @@
           "root_pin": "mods/tinkers-construct.pw.toml"
         },
         {
+          "coordinate": "curse.maven:untamed-wilds-au-naturel-1399279:7441092",
+          "sha256": "20ae210807aef7d3ea8774ab4bfc97eb585e7f5b94979499c144fffdcb7574ac",
+          "root_pin": "mods/untamed-wilds-au-naturel.pw.toml",
+          "mod_id": "untamedwilds",
+          "required_dependencies": ["forge", "minecraft"]
+        },
+        {
+          "coordinate": "curse.maven:guideme-1173950:8204776",
+          "sha256": "cf8052ab3da121012efc59a20e731c24bfe7488dfa556c9b88809f42dea3b24a",
+          "root_pin": "mods/guideme.pw.toml",
+          "mod_id": "guideme",
+          "required_dependencies": ["forge", "minecraft"]
+        },
+        {
+          "coordinate": "curse.maven:applied-energistics-2-223794:9357405",
+          "sha256": "b9c5928893a20d3feb0b4393e2c23d756a16d9abee24d9c14c98e6096d53844d",
+          "root_pin": "mods/applied-energistics-2.pw.toml",
+          "mod_id": "ae2",
+          "required_dependencies": ["forge", "minecraft", "guideme"]
+        },
+        {
           "coordinate": "curse.maven:subterranean-wilderness-revival-1496336:9517024",
           "sha256": "1f389619f4c273da1a4f34b7a91976503304f05e0d45f2128a4d5eafd211f1c3",
           "root_pin": "mods/subterranean-wilderness-revival.pw.toml",

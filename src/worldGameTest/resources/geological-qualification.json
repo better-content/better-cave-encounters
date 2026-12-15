@@ -70,6 +70,18 @@
       "coordinate": "curse.maven:the-twilight-forest-227639:5468648"
     },
     {
+      "pin": "mods/untamed-wilds-au-naturel.pw.toml",
+      "coordinate": "curse.maven:untamed-wilds-au-naturel-1399279:7441092"
+    },
+    {
+      "pin": "mods/guideme.pw.toml",
+      "coordinate": "curse.maven:guideme-1173950:8204776"
+    },
+    {
+      "pin": "mods/applied-energistics-2.pw.toml",
+      "coordinate": "curse.maven:applied-energistics-2-223794:9357405"
+    },
+    {
       "pin": "mods/subterranean-wilderness-revival.pw.toml",
       "coordinate": "curse.maven:subterranean-wilderness-revival-1496336:9517024"
     },

@@ -175,6 +175,9 @@ public final class DepthDirectorWorldGameTests {
         }
 
         private void validateCatalogueEntries() {
+            // The standalone mod (without the pack's KubeJS overlays) shares only spider.
+            ResourceLocation spider = new ResourceLocation("minecraft", "spider");
+            Set<ResourceLocation> spiderEcologies = new LinkedHashSet<>();
             Set<ResourceLocation> seen = new LinkedHashSet<>();
             for (EcologyDefinition ecology : ecologies) {
                 helper.assertTrue(!ecology.roster().isEmpty(), ecology.id() + " must have a non-empty roster");
@@ -185,8 +188,11 @@ public final class DepthDirectorWorldGameTests {
                 for (EcologyDefinition.Entry entry : ecology.roster()) {
                     helper.assertTrue(!FORBIDDEN_BASE_HOSTILES.contains(entry.entity()),
                             ecology.id() + " illegally contains base zombie/skeleton: " + entry.entity());
-                    helper.assertTrue(seen.add(entry.entity()),
-                            "entity appears in more than one ecology: " + entry.entity());
+                    if (spider.equals(entry.entity())) {
+                        helper.assertTrue(spiderEcologies.add(ecology.id()), "duplicate spider in " + ecology.id());
+                    } else {
+                        helper.assertTrue(seen.add(entry.entity()), "duplicate entity: " + entry.entity() + " in " + ecology.id());
+                    }
                     EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(entry.entity());
                     helper.assertTrue(type != null,
                             ecology.id() + " entity is missing from the exact world-test mod set: " + entry.entity());
@@ -197,6 +203,8 @@ public final class DepthDirectorWorldGameTests {
                     if (mob != null) mob.discard();
                 }
             }
+            helper.assertTrue(spiderEcologies.equals(Set.of(id("end"), id("sculk"))),
+                    "expected spider in exactly End and Sculk, got " + spiderEcologies);
         }
 
         void start() {

@@ -383,13 +383,14 @@ val verifyWorldProfilePins = tasks.register("verifyWorldProfilePins") {
             commandLine("python3", "-B", "gradle/verify-world-fixture.py",
                 "--root-pin", geologicalPackRoot.resolve(worldDeepVoid["pin"].toString()).absolutePath,
                 "--deep-void-archive", pinnedWorldDeepVoid.singleFile.absolutePath,
-                "--pin-proof", layout.buildDirectory.file("verification/world-profile-pin-proof.json").get().asFile.absolutePath)
+                "--pin-proof", layout.buildDirectory.file("verification/$nativeFixtureId/world-profile-pin-proof.json").get().asFile.absolutePath)
         }
     }
 }
 val verifyWorldFixtureProfile = tasks.register("verifyWorldFixtureProfile") {
     dependsOn(worldGameTest.classesTaskName, geologyGameTest.classesTaskName, verifyWorldProfilePins)
-    inputs.files(fileTree("src/worldGameTest"), file("gradle/verify-world-fixture.py"))
+    inputs.files(fileTree("src/worldGameTest"), file("gradle/verify-world-fixture.py"),
+        file("gradle/world-catalogue-adaptations.json"))
     doLast {
         project.exec {
             commandLine("python3", "-B", "gradle/verify-world-fixture.py",
@@ -553,7 +554,25 @@ fun requireWorldProfileCompletion(directory: File) {
     listOf("latest.log", "debug.log").forEach { name ->
         val log = directory.resolve("logs/$name")
         require(log.isFile) { "Missing actual world diagnostics: $log" }
-        require(!Regex("""\[[^\]\r\n]*/(?:ERROR|FATAL)\]|(?i:could not decode|couldn't decode|Tried to load a block entity for block .* but failed at location |Tried to load a DUMMY block entity @ .* but found not block entity block )""").containsMatchIn(log.readText())) { "World diagnostics require diagnosis: $log" }
+        val lines = log.readLines()
+        // Invalid schema is deliberately sent through the real registry. Require its exact
+        // diagnostic once in each log, and keep checking every other line, including the stack.
+        val rejection = if (directory == geologyTestRun) {
+            val logger = "[com.bettercontent.bettercaveencounters.DepthDirectorMod/]: "
+            val begin = lines.indices.single { lines[it].endsWith(logger + "Geology fixture: begin schema 99 negative control") }
+            val end = lines.indices.single { lines[it].endsWith(logger + "Geology fixture: end schema 99 negative control") }
+            val index = (begin + 1 until end).single {
+                lines[it].substringAfter("] ") == "[Server thread/ERROR] " + logger +
+                    "Geological reload rejected; retaining last valid snapshot"
+            }
+            require(lines[index + 1] == "java.lang.IllegalArgumentException: Unsupported geological schema" &&
+                lines[index + 2].startsWith("\tat com.bettercontent.bettercaveencounters.GeologicalDefinition.parse(")) {
+                "Wrong schema rejection in $log"
+            }
+            index
+        } else -1
+        val unexpected = Regex("""\[[^\]\r\n]*/(?:ERROR|FATAL)\]|(?i:could not decode|couldn't decode|Tried to load a block entity for block .* but failed at location |Tried to load a DUMMY block entity @ .* but found not block entity block )""")
+        require(lines.indices.none { it != rejection && unexpected.containsMatchIn(lines[it]) }) { "World diagnostics require diagnosis: $log" }
     }
 }
 tasks.matching { it.name == "runWorldGameTestServer" }.configureEach {

@@ -122,6 +122,17 @@ def require_initial_root_adaptation(text, case):
             'Unrelated original setup/cadence/query/RNG/assertion/deadline bytes changed')
 
 
+def restore_catalogue(text, spec, case):
+    require(hashlib.sha256(text.encode()).hexdigest() == spec['sha256'],
+            'Unexpected world test change: ' + case['source'])
+    for change in spec['replacements']:
+        require(change['after'] and text.count(change['after']) == 1, 'Ambiguous catalogue adaptation')
+        text = text.replace(change['after'], change['before'], 1)
+    require(hashlib.sha256(text.encode()).hexdigest() == case['adapted_sha256'],
+            'Original world assertion/setup/query/RNG/deadline body changed: ' + case['source'])
+    return text
+
+
 def check_source():
     inv = json.loads(INVENTORY.read_text())
     require(inv['owning_mod'] == 'better_cave_encounters', 'Wrong owning mod')
@@ -130,14 +141,18 @@ def check_source():
     require({c['profile_namespace'] for c in inv['cases']} == {
         'better_cave_encounters_world_tests', 'better_cave_encounters_geology_tests'}, 'Logical profile labels changed')
     actual = []
+    catalogue = json.loads((ROOT / 'gradle/world-catalogue-adaptations.json').read_text())
+    require(set(catalogue) == {c['source'] for c in inv['cases']}, 'Wrong catalogue adaptation sources')
     for c in inv['cases']:
         path = ROOT / c['source']
-        text = path.read_text()
-        require(hashlib.sha256(path.read_bytes()).hexdigest() == c['adapted_sha256'],
-                'Original world assertion/setup/query/RNG/deadline body changed: ' + c['source'])
+        text = path.read_bytes().decode()
+        spec = catalogue[c['source']]
+        restored = restore_catalogue(text, spec, c)
+        rejects(lambda: restore_catalogue(text + '\n// unexpected change', spec, c))
+        rejects(lambda: restore_catalogue(text, dict(spec, replacements=spec['replacements'][1:]), c))
         if c.get('initial_root_adaptations'):
-            require_initial_root_adaptation(text, c)
-            rejects(lambda: require_initial_root_adaptation(text + '\n// unexpected change', c))
+            require_initial_root_adaptation(restored, c)
+            rejects(lambda: require_initial_root_adaptation(restored + '\n// unexpected change', c))
         require('@GameTestHolder' not in text, 'Automatic holder registration defeats selected profile')
         require(c['engine_template_filter'] == 'better_cave_encounters_world_tests', 'Wrong engine template filter')
         methods = re.findall(r'@GameTest\(([^)]*)\)\s*public static void (\w+)\(', text)

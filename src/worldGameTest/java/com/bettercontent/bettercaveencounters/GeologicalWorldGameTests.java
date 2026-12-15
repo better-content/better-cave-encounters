@@ -179,13 +179,39 @@ public final class GeologicalWorldGameTests {
             if (phase == 6) { lootContract(); complete(); }
         }
 
+        private Set<ResourceLocation> expectedRocks(ResourceLocation tag) {
+            Path file = Path.of("kubejs/data/better_cave_encounters/tags/blocks", tag.getPath() + ".json");
+            Set<ResourceLocation> expected = new HashSet<>();
+            try {
+                for (JsonElement value : JsonParser.parseString(Files.readString(file)).getAsJsonObject().getAsJsonArray("values")) {
+                    String name = value.getAsString();
+                    if (name.equals("#forge:terracotta")) {
+                        // Expand independently of the loaded tag so missing native colours fail.
+                        expected.add(new ResourceLocation("minecraft", "terracotta"));
+                        for (var dye : net.minecraft.world.item.DyeColor.values())
+                            expected.add(new ResourceLocation("minecraft", dye.getName() + "_terracotta"));
+                    } else expected.add(new ResourceLocation(name));
+                }
+            } catch (IOException failure) { throw new IllegalStateException(failure); }
+            return expected;
+        }
+
         private void registryContract() {
-            Set<Block> seen = new HashSet<>();
+            Set<ResourceLocation> seen = new HashSet<>();
             for (GeologicalDefinition habitat : habitats) {
-                for (Block block : ForgeRegistries.BLOCKS.getValues()) if (block.defaultBlockState().is(habitat.rocks()))
-                    helper.assertTrue(seen.add(block), "raw habitat overlap at " + ForgeRegistries.BLOCKS.getKey(block));
-                var members = habitat.director().stream().map(e -> e.roster().entity().toString()).toList();
                 var former = inputs.getAsJsonObject("habitats").getAsJsonObject(habitat.id().getPath());
+                ResourceLocation tag = new ResourceLocation(former.get("raw_rock_tag").getAsString());
+                helper.assertTrue(tag.equals(habitat.rocks().location()), "wrong rock tag for " + habitat.id());
+                Set<ResourceLocation> expected = expectedRocks(tag);
+                Set<ResourceLocation> actual = new HashSet<>();
+                for (Block block : ForgeRegistries.BLOCKS.getValues()) if (block.defaultBlockState().is(habitat.rocks())) {
+                    ResourceLocation key = ForgeRegistries.BLOCKS.getKey(block);
+                    helper.assertTrue(seen.add(key), "raw habitat overlap at " + key);
+                    actual.add(key);
+                }
+                helper.assertTrue(!expected.isEmpty() && actual.equals(expected),
+                        tag + " expected raw rocks " + expected + ", loaded " + actual);
+                var members = habitat.director().stream().map(e -> e.roster().entity().toString()).toList();
                 former.getAsJsonArray("former_ordinary").forEach(id -> helper.assertTrue(
                         java.util.Collections.frequency(members, id.getAsString()) == 1,
                         "former ordinary species must survive exactly once in its habitat: " + id));
@@ -199,7 +225,11 @@ public final class GeologicalWorldGameTests {
                             "unexpected native category for " + e.roster().entity());
                 }
             }
-            helper.assertTrue(seen.size() == 16, "native schist is one axis-valued block; expect sixteen raw block IDs");
+            // The original sixteen are Unearthed alone (schist is one axis-valued block).
+            var counts = seen.stream().collect(java.util.stream.Collectors.groupingBy(
+                    ResourceLocation::getNamespace, java.util.stream.Collectors.counting()));
+            helper.assertTrue(counts.equals(Map.of("unearthed", 16L, "subwild", 49L, "minecraft", 35L)),
+                    "unexpected raw rock counts: " + counts);
             BlockPos outside = new BlockPos(29_000_000, -56, 29_000_000);
             int loaded = level.getChunkSource().getLoadedChunksCount();
             helper.assertTrue(!GeologicalRegistry.INSTANCE.sample(level, outside).mapped(), "unloaded geology must be fallback");
@@ -214,7 +244,11 @@ public final class GeologicalWorldGameTests {
             } catch (IOException failure) { throw new IllegalStateException(failure); }
             Map<ResourceLocation, GeologicalDefinition> before = GeologicalRegistry.INSTANCE.definitions();
             JsonObject invalid = valid.values().iterator().next().getAsJsonObject().deepCopy(); invalid.addProperty("schema_version", 99);
+            DepthDirectorMod.LOGGER.info("Geology fixture: begin schema 99 negative control");
             GeologicalRegistry.INSTANCE.apply(Map.of(new ResourceLocation("fixture", "invalid"), invalid), null, null);
+            helper.assertTrue(GeologicalRegistry.INSTANCE.reloadFailure().equals(
+                    "java.lang.IllegalArgumentException: Unsupported geological schema"), "expected schema 99 rejection");
+            DepthDirectorMod.LOGGER.info("Geology fixture: end schema 99 negative control");
             GeologicalRegistry.INSTANCE.publishBoundTags();
             helper.assertTrue(GeologicalRegistry.INSTANCE.definitions() == before, "invalid reload must retain the exact valid snapshot");
             GeologicalRegistry.INSTANCE.apply(valid, null, null); GeologicalRegistry.INSTANCE.publishBoundTags();
@@ -419,6 +453,12 @@ public final class GeologicalWorldGameTests {
             if (event.isCanceled() || event.getLevel() != level) return;
             if (event.getEntity() instanceof Projectile shot && current != null && shot.getOwner() == current) projectile = true;
             if (!(event.getEntity() instanceof Mob mob)) return;
+            // A nearby spawn is diagnostic only; only the causal completion callback earns credit.
+            if (phase == 4 && current != null && bounds().contains(mob.position())
+                    && new ResourceLocation("born_in_chaos_v1", "maggot").equals(ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()))) {
+                DepthDirectorMod.LOGGER.info("Geology fixture: maggot join during {} trial {}, root removed={}, child marked={}",
+                        currentId, attempts + 1, current.isRemoved(), SpawnLocator.isDirectorMob(mob));
+            }
             if (phase != 5 || mob.getType().getCategory() != MobCategory.MONSTER
                     || mob.getSpawnType() != MobSpawnType.NATURAL
                     || !bounds().contains(mob.position())
